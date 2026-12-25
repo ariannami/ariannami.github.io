@@ -1021,6 +1021,69 @@ export function initPortfolioIndex() {
             }
         });
     }
+
+    // Mobile section jump-bar active state tracking on about.html
+    const mobileNav = document.getElementById("about-mobile-nav");
+    if (mobileNav && "IntersectionObserver" in window) {
+        const navLinks = Array.from(
+            mobileNav.querySelectorAll("a.about-mobile-nav-link")
+        );
+        const sections = navLinks
+            .map((link) => {
+                const href = link.getAttribute("href") || "";
+                if (!href.startsWith("#")) return null;
+                return document.getElementById(href.slice(1));
+            })
+            .filter(Boolean);
+
+        const setActiveLink = (id) => {
+            navLinks.forEach((link) => {
+                const isActive = link.getAttribute("href") === `#${id}`;
+                link.classList.toggle("is-active", isActive);
+                if (isActive && mobileNav.scrollWidth > mobileNav.clientWidth) {
+                    const left =
+                        link.offsetLeft -
+                        mobileNav.clientWidth / 2 +
+                        link.clientWidth / 2;
+                    mobileNav.scrollTo({
+                        left: Math.max(0, left),
+                        behavior: "smooth",
+                    });
+                }
+            });
+        };
+
+        navLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                const href = link.getAttribute("href") || "";
+                if (href.startsWith("#")) {
+                    setActiveLink(href.slice(1));
+                }
+            });
+        });
+
+        const io = new IntersectionObserver(
+            (entries) => {
+                const visible = entries
+                    .filter((entry) => entry.isIntersecting)
+                    .sort(
+                        (a, b) =>
+                            a.boundingClientRect.top - b.boundingClientRect.top
+                    );
+                if (visible.length > 0 && visible[0].target.id) {
+                    setActiveLink(visible[0].target.id);
+                }
+            },
+            {
+                rootMargin: "-64px 0px -65% 0px",
+                threshold: 0,
+            }
+        );
+
+        sections.forEach((sec) => {
+            if (sec) io.observe(sec);
+        });
+    }
 }
 
 if (typeof document !== "undefined") {

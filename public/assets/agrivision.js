@@ -256,13 +256,23 @@
 
     specItems.forEach((specItem) => {
       const partKey = specItem.getAttribute("data-part");
-      specItem.addEventListener("click", () => {
+      const activateSpec = () => {
         setActivePart(partKey, null);
-      });
+        if (
+          window.matchMedia("(max-width: 860px)").matches &&
+          mediaEl.classList.contains("is-part-active")
+        ) {
+          const rect = mediaEl.getBoundingClientRect();
+          if (rect.bottom < 120 || rect.top > window.innerHeight - 100) {
+            mediaEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      };
+      specItem.addEventListener("click", activateSpec);
       specItem.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          setActivePart(partKey, null);
+          activateSpec();
         }
       });
     });
@@ -285,8 +295,9 @@
     const droneMedia = document.getElementById("drone-media");
     if (!droneMedia) return;
 
+    const droneStage = droneMedia.closest(".drone-stage") || droneMedia;
     const viewButtons = Array.from(
-      droneMedia.querySelectorAll(".drone-view-btn[data-view-target]")
+      droneStage.querySelectorAll(".drone-view-btn[data-view-target]")
     );
     const rotateBtn = document.getElementById("drone-rotate-btn");
     const viewIndicator = document.getElementById("drone-view-indicator");
@@ -501,6 +512,61 @@
     }
   }
 
+  function initMobileSectionNav() {
+    const nav = document.getElementById("agri-mobile-nav");
+    if (!nav || !("IntersectionObserver" in window)) return;
+
+    const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+    const sections = links
+      .map((link) => {
+        const id = link.getAttribute("href");
+        return id && id.length > 1 ? document.querySelector(id) : null;
+      })
+      .filter(Boolean);
+
+    if (!sections.length) return;
+
+    function setActiveLink(id) {
+      links.forEach((link) => {
+        const isMatch = link.getAttribute("href") === `#${id}`;
+        link.classList.toggle("is-active", isMatch);
+        if (isMatch && window.matchMedia("(max-width: 860px)").matches) {
+          const navRect = nav.getBoundingClientRect();
+          const linkRect = link.getBoundingClientRect();
+          if (linkRect.left < navRect.left + 12 || linkRect.right > navRect.right - 12) {
+            nav.scrollTo({
+              left: link.offsetLeft - nav.clientWidth / 2 + link.clientWidth / 2,
+              behavior: "smooth",
+            });
+          }
+        }
+      });
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0 && visible[0].target.id) {
+          setActiveLink(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-15% 0px -65% 0px", threshold: 0 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    links.forEach((link) => {
+      link.addEventListener("click", () => {
+        const href = link.getAttribute("href");
+        if (href && href.length > 1) {
+          setActiveLink(href.slice(1));
+        }
+      });
+    });
+  }
+
   function boot() {
     initPreloader();
     initLazyImages();
@@ -510,6 +576,7 @@
       .forEach((card) => initInteractiveCard(card));
     initDroneViewControls();
     initHeroNavigation();
+    initMobileSectionNav();
   }
 
   if (document.readyState === "loading") {

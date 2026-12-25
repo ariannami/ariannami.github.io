@@ -64,6 +64,11 @@
       <a href="#case-study" class="hero__scroll-cue" aria-label="Scroll to Case Studies">
         <span>Explore Work</span> ↓
       </a>
+
+      <div class="hero__mobile-actions agri-mobile-only" role="group" aria-label="Quick start actions">
+        <a href="#case-study" class="hero__mobile-btn hero__mobile-btn--primary">Explore Case Study</a>
+        <a href="#interactive-3d" class="hero__mobile-btn hero__mobile-btn--secondary">3D Model</a>
+      </div>
     </div>
 
     <!-- Top Navigation Bar (above StaggeredMenu stacking context so Menu/Close toggle is always accessible) -->
@@ -212,6 +217,19 @@
       </aside>
     </div>
 
+    <!-- Mobile-only sticky section jump bar -->
+    <nav class="agri-mobile-nav agri-mobile-only" id="agri-mobile-nav" aria-label="Case study sections">
+      <a href="#aerial-unit" class="is-active">Aerial</a>
+      <a href="#interactive-3d">3D Model</a>
+      <a href="#ground-station">Station</a>
+      <a href="#mission-workflow">Workflow</a>
+      <a href="#ergonomics">Design</a>
+      <a href="#materiality">Materials</a>
+      <a href="#specifications">Specs</a>
+      <a href="#sketches">Sketches</a>
+      <a href="#gallery">Gallery</a>
+    </nav>
+
     <!-- Second Page / Project Section & Interactive Technical Breakdown -->
     <section id="case-study" class="work-section">
       <!-- Section Index Meta -->
@@ -233,7 +251,7 @@
       <!-- Project Showcase -->
       <div class="project-showcase">
         <!-- Featured Render: AGRIVISION Autonomous Quadcopter -->
-        <article class="project-card">
+        <article class="project-card" id="aerial-unit">
           <div class="project-card__header">
             <div>
               <h2 class="project-card__title">AGRIVISION — Autonomous Aerial Unit</h2>
@@ -244,6 +262,7 @@
             <div class="project-card__tags" id="drone-view-indicator">FRONT VIEW · 3840 × 2400 · 4K CGI</div>
           </div>
 
+          <div class="drone-stage">
           <div class="project-card__media" id="drone-media" data-view="front">
             <!-- SVG ClipPath Definitions for Symmetrical & Contoured Drone Parts -->
             <svg class="clip-defs-svg" width="0" height="0" aria-hidden="true">
@@ -329,19 +348,20 @@
                 <span class="part-hover-tooltip__spec" id="part-hover-spec">Dual 22.2V Solid-State LiPo · Hot-Swap · 42 min Flight</span>
               </div>
             </div>
+          </div>
 
-            <!-- Rotate / Front-Back View Switcher -->
-            <div class="drone-view-controls" role="group" aria-label="Drone camera angle controls">
-              <button type="button" class="drone-view-btn is-active" data-view-target="front" aria-pressed="true">Front View</button>
-              <button type="button" class="drone-view-btn" data-view-target="back" aria-pressed="false">Back View</button>
-              <button type="button" class="drone-rotate-trigger" id="drone-rotate-btn" aria-label="Rotate drone 180 degrees">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                  <path d="M3 3v5h5" />
-                </svg>
-                <span>Rotate</span>
-              </button>
-            </div>
+          <!-- Rotate / Front-Back View Switcher (positioned over image on desktop, cleanly below image on mobile) -->
+          <div class="drone-view-controls" role="group" aria-label="Drone camera angle controls">
+            <button type="button" class="drone-view-btn is-active" data-view-target="front" aria-pressed="true">Front View</button>
+            <button type="button" class="drone-view-btn" data-view-target="back" aria-pressed="false">Back View</button>
+            <button type="button" class="drone-rotate-trigger" id="drone-rotate-btn" aria-label="Rotate drone 180 degrees">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <span>Rotate</span>
+            </button>
+          </div>
           </div>
 
           <p class="project-specs-intro">
@@ -404,6 +424,7 @@
             <div class="project-card__tags">WEBGL 3D · GLTF / GLB READY</div>
           </div>
 
+          <div class="model-viewer-wrap">
           <div class="model-viewer-stage" id="model-viewer-stage">
             <model-viewer
               id="agrivision-3d-viewer"
@@ -432,13 +453,14 @@
               <span class="model-viewer-hud__dot"></span>
               <span>3D VIEWPORT · DRAG TO ORBIT · PINCH / SCROLL TO ZOOM</span>
             </div>
-            <div class="model-viewer-controls" role="group" aria-label="3D Camera Controls">
-              <button type="button" class="model-ctrl-btn is-active" data-orbit="35deg 72deg 105%" aria-label="Isometric camera view">Iso</button>
-              <button type="button" class="model-ctrl-btn" data-orbit="0deg 78deg 105%" aria-label="Front camera view">Front</button>
-              <button type="button" class="model-ctrl-btn" data-orbit="90deg 78deg 105%" aria-label="Side camera view">Side</button>
-              <button type="button" class="model-ctrl-btn" data-orbit="0deg 18deg 115%" aria-label="Top-down camera view">Top</button>
-              <button type="button" class="model-ctrl-btn" id="model-spin-toggle" aria-pressed="true" aria-label="Toggle auto-rotation">Spin: On</button>
-            </div>
+          </div>
+          <div class="model-viewer-controls" role="group" aria-label="3D Camera Controls">
+            <button type="button" class="model-ctrl-btn is-active" data-orbit="35deg 72deg 105%" aria-label="Isometric camera view">Iso</button>
+            <button type="button" class="model-ctrl-btn" data-orbit="0deg 78deg 105%" aria-label="Front camera view">Front</button>
+            <button type="button" class="model-ctrl-btn" data-orbit="90deg 78deg 105%" aria-label="Side camera view">Side</button>
+            <button type="button" class="model-ctrl-btn" data-orbit="0deg 18deg 115%" aria-label="Top-down camera view">Top</button>
+            <button type="button" class="model-ctrl-btn" id="model-spin-toggle" aria-pressed="true" aria-label="Toggle auto-rotation">Spin: On</button>
+          </div>
           </div>
         </article>
 
@@ -1223,13 +1245,37 @@
         </article>
       </div>
 
-      <!-- Footer -->
+      <!-- Footer (Desktop) -->
       <footer class="site-footer">
         <div>
           <span>© 2026 Atelier Unit</span> &nbsp;—&nbsp; <span>AGRIVISION Ecosystem</span>
         </div>
         <div>
           <a href="./projects.html" aria-label="Back to Projects">← Back to Projects</a> &nbsp;·&nbsp; <a href="./index.html" aria-label="Back to Main Portfolio">← Main Portfolio</a> &nbsp;·&nbsp; <a href="#" aria-label="Back to Top">Back to Top ↑</a>
+        </div>
+      </footer>
+
+      <!-- Footer (Mobile-only clean 2-column profile footer) -->
+      <footer class="agri-mobile-footer agri-mobile-only" aria-label="Case study footer and navigation">
+        <div class="agri-mobile-footer-head">
+          <span class="agri-mobile-footer-label">AGRIVISION Ecosystem</span>
+          <a href="mailto:Arnami.samco@gmail.com" class="agri-mobile-footer-email">Arnami.samco@gmail.com</a>
+        </div>
+        <div class="agri-mobile-footer-grid">
+          <div class="agri-mobile-footer-col">
+            <span class="agri-mobile-footer-sublabel">Explore</span>
+            <a href="./projects.html">All Projects</a>
+            <a href="./awards.html">Awards</a>
+            <a href="./about.html">About</a>
+            <a href="./index.html">Home</a>
+          </div>
+          <div class="agri-mobile-footer-col">
+            <span class="agri-mobile-footer-sublabel">Sections</span>
+            <a href="#interactive-3d">3D Model</a>
+            <a href="#mission-workflow">Workflow</a>
+            <a href="#specifications">Specs</a>
+            <a href="#">Back to Top ↑</a>
+          </div>
         </div>
       </footer>
     </section>

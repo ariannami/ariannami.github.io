@@ -66,7 +66,7 @@ html {
   margin: 0;
   padding: 0;
   background: #111111;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -80,7 +80,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: geometricPrecision;
   font-kerning: normal;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a, button {
@@ -3002,6 +3002,17 @@ model-viewer.agrivision-model-viewer {
   color: rgba(255, 255, 255, 0.36);
 }
 
+/* Desktop defaults for mobile-only helpers & control wrappers */
+.agri-mobile-only {
+  display: none;
+}
+
+.drone-stage,
+.model-viewer-wrap {
+  position: relative;
+  width: 100%;
+}
+
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
@@ -3034,36 +3045,175 @@ model-viewer.agrivision-model-viewer {
 }
 
 @media (max-width: 860px) {
+  .agri-mobile-only {
+    display: block;
+  }
+
+  /* Hide desktop-only scroll cue in favor of clearer dual mobile quick actions */
+  .hero__scroll-cue {
+    display: none;
+  }
+
+  .hero__mobile-actions {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 0.6rem;
+    width: calc(100% - 2.3rem);
+    max-width: 360px;
+    z-index: 20;
+  }
+
+  .hero__mobile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.6rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .hero__mobile-btn--primary {
+    background: #FF6600;
+    color: #0b0b0b;
+    border: 1px solid #FF6600;
+  }
+
+  .hero__mobile-btn--secondary {
+    background: rgba(17, 17, 17, 0.78);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+  }
+
+  /* Push hero headline slightly up on mobile so it clears the dual action row cleanly */
+  .hl {
+    bottom: calc(4.85rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Sticky horizontal section jump bar (mirrors About page mobile navigation) */
+  .agri-mobile-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    width: 100%;
+    height: 48px;
+    padding-inline: 0.85rem;
+    background: rgba(15, 15, 17, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-block: 1px solid rgba(255, 255, 255, 0.1);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .agri-mobile-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .agri-mobile-nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    height: 100%;
+    padding-inline: 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: #a6a6ae;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.18s ease;
+  }
+
+  .agri-mobile-nav a.is-active {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .agri-mobile-nav a.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: 0;
+    height: 2px;
+    background: #FF6600;
+  }
+
+  /* Clear sticky nav bar on anchor jumps */
+  #case-study,
+  #aerial-unit,
+  #interactive-3d,
+  #ground-station,
+  #mission-workflow,
+  #ergonomics,
+  #materiality,
+  #specifications,
+  #sketches,
+  #gallery {
+    scroll-margin-top: 58px;
+  }
+
   .work-section {
-    padding-block: 3rem 4rem;
+    padding-block: 1.75rem 2.5rem;
     padding-inline: 1.15rem;
   }
 
+  /* Simplify dense 4-cell meta grids to a single crisp index label on phone */
   .section-meta {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem 1rem;
-    padding-bottom: 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-bottom: 0.9rem;
     font-size: 11px;
+    border-block-end: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .section-meta > div:nth-child(n + 2) {
+    display: none;
   }
 
   .project-showcase {
-    margin-top: 2.25rem;
-    gap: 3rem;
+    margin-top: 1.75rem;
+    gap: 2.75rem;
   }
 
   .station-section-divider {
-    margin-top: 1rem;
-    padding-top: 2.5rem;
+    margin-top: 0.5rem;
+    padding-top: 2rem;
   }
 
   .project-card {
-    gap: 1.25rem;
+    gap: 1.15rem;
+  }
+
+  .project-card__header {
+    gap: 0.55rem;
   }
 
   .project-card__title {
-    font-size: clamp(1.5rem, 6.5vw, 2.25rem);
-    line-height: 1.12;
+    font-size: clamp(1.45rem, 6.2vw, 2rem);
+    line-height: 1.14;
+  }
+
+  .project-card__subtitle {
+    font-size: 0.85rem;
   }
 
   .project-card__tags {
@@ -3099,7 +3249,7 @@ model-viewer.agrivision-model-viewer {
   .part-hover-tooltip {
     left: 50% !important;
     top: auto !important;
-    bottom: 2.85rem !important;
+    bottom: 0.65rem !important;
     transform: translateX(-50%) !important;
     max-width: calc(100% - 1.25rem);
     width: max-content;
@@ -3118,42 +3268,91 @@ model-viewer.agrivision-model-viewer {
     font-size: 10.5px;
   }
 
+  /* Unobstructed Drone & 3D controls placed cleanly below the media frames */
+  .drone-stage,
+  .model-viewer-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
   .drone-view-controls {
-    bottom: 0.5rem;
-    right: 0.5rem;
-    padding: 0.2rem;
+    position: static;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 0.3rem;
+    padding: 0.25rem;
+    border-radius: 6px;
+    background: #17171a;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   .drone-view-btn,
   .drone-rotate-trigger {
-    padding: 0.35rem 0.55rem;
-    min-height: 32px;
-    font-size: 10px;
-  }
-
-  .project-specs {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .spec-item {
-    padding: 1rem 1.1rem;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-top: 2px solid rgba(255, 255, 255, 0.18);
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.45rem 0.7rem;
+    font-size: 11px;
     border-radius: 4px;
   }
 
+  .drone-rotate-trigger {
+    margin-left: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    padding-inline: 0.85rem;
+  }
+
+  .project-specs-intro {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    padding-top: 0.25rem;
+  }
+
+  /* Clean hairline subsystem rows instead of heavy stacked cards */
+  .project-specs {
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-block: 1px solid #222222;
+  }
+
+  .spec-item {
+    padding: 1rem 0.25rem 1rem 0.85rem;
+    background: transparent;
+    border: none;
+    border-block-end: 1px solid #222222;
+    border-inline-start: 2px solid transparent;
+    border-radius: 0;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .spec-item:last-child {
+    border-block-end: none;
+  }
+
   .spec-item.is-active {
-    background: rgba(255, 168, 52, 0.06);
-    border-color: rgba(255, 168, 52, 0.35);
-    border-top-color: #ffa834;
+    background: rgba(255, 102, 0, 0.08);
+    border-inline-start-color: #FF6600;
+  }
+
+  .spec-item__title {
+    font-size: 1rem;
+  }
+
+  .spec-item__desc {
+    font-size: 0.875rem;
+    line-height: 1.52;
+    color: #b8b8c2;
   }
 
   .model-viewer-stage {
     aspect-ratio: 4 / 3;
     min-height: 270px;
-    max-height: 340px;
+    max-height: 360px;
+    border-radius: 6px;
   }
 
   .model-viewer-hud {
@@ -3163,27 +3362,31 @@ model-viewer.agrivision-model-viewer {
     right: auto;
     width: fit-content;
     max-width: calc(100% - 1.3rem);
-    padding: 0.32rem 0.6rem;
+    padding: 0.3rem 0.55rem;
     font-size: 9.5px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
 
   .model-viewer-controls {
-    bottom: 0.6rem;
-    left: 0.6rem;
-    right: 0.6rem;
-    justify-content: space-between;
-    padding: 0.22rem;
+    position: static;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
     gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 6px;
+    background: #17171a;
+    border: 1px solid rgba(255, 255, 255, 0.12);
   }
 
   .model-ctrl-btn {
-    flex: 1 1 auto;
-    min-height: 34px;
-    padding: 0.3rem 0.4rem;
-    font-size: 10px;
+    min-height: 44px;
+    padding: 0.35rem 0.4rem;
+    font-size: 10.5px;
+    white-space: nowrap;
+    border-radius: 4px;
   }
 
   /* Lightweight GPU compositing on mobile: avoid expensive live Gaussian blur & drop-shadow passes on 4K images */
@@ -3197,99 +3400,181 @@ model-viewer.agrivision-model-viewer {
   }
 
   .part-callout__text,
-  .part-hover-tooltip__box,
-  .drone-view-controls {
+  .part-hover-tooltip__box {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
 
-  /* Skip layout & paint for off-screen heavy sections on mobile */
+  /* Keep exact layout geometry for accurate sticky jump-link scrolling on mobile */
   #ground-station,
   #mission-workflow,
   #ergonomics,
   #materiality,
   #specifications,
   #gallery {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 650px;
+    content-visibility: visible;
   }
 
+  /* Pair each Mission Workflow image directly above its matching step on mobile */
   #mission-workflow {
-    padding-block: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-block: 1.75rem 2rem;
     padding-inline: 1.15rem;
   }
 
-  .workflow-index,
+  .workflow-index {
+    order: 0;
+    display: flex;
+    grid-template-columns: none;
+    margin-block-end: 1.15rem;
+    padding-block-start: 1rem;
+  }
+
+  .workflow-index__item:nth-child(n + 2) {
+    display: none;
+  }
+
+  .workflow-header {
+    order: 1;
+    margin-block-end: 1.5rem;
+    gap: 0.45rem;
+  }
+
+  .workflow-header__title {
+    font-size: clamp(1.5rem, 6.4vw, 2rem);
+  }
+
+  .workflow-header__desc {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .workflow-visual-track,
+  .workflow-timeline {
+    display: contents;
+  }
+
+  .workflow-visual-placeholder {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-block-start: 1.35rem;
+    border-radius: 6px;
+  }
+
+  .workflow-visual-placeholder:first-child {
+    margin-block-start: 0;
+  }
+
+  .workflow-step {
+    min-width: 0;
+    padding-block: 0.85rem 1.25rem;
+    border-block-start: none;
+    border-block-end: 1px solid #222222;
+    gap: 0.35rem;
+  }
+
+  .workflow-step:last-child {
+    border-block-end: none;
+  }
+
+  .workflow-step::before {
+    display: none;
+  }
+
+  .workflow-step__title {
+    font-size: 1.15rem;
+  }
+
+  .workflow-step__desc {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  /* Interleave step visuals (even) and text (odd) */
+  .workflow-visual-placeholder:nth-child(1) { order: 2; }
+  .workflow-step:nth-child(1)               { order: 3; }
+  .workflow-visual-placeholder:nth-child(2) { order: 4; }
+  .workflow-step:nth-child(2)               { order: 5; }
+  .workflow-visual-placeholder:nth-child(3) { order: 6; }
+  .workflow-step:nth-child(3)               { order: 7; }
+  .workflow-visual-placeholder:nth-child(4) { order: 8; }
+  .workflow-step:nth-child(4)               { order: 9; }
+  .workflow-visual-placeholder:nth-child(5) { order: 10; }
+  .workflow-step:nth-child(5)               { order: 11; }
+
+  .workflow-note {
+    order: 20;
+    margin-block-start: 1rem;
+    padding: 1rem 1.1rem;
+    border-radius: 6px;
+  }
+
+  .workflow-note__label {
+    font-size: 12px;
+  }
+
+  .workflow-note__text {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .ergonomics-list {
+    gap: 2rem;
+  }
+
+  .ergonomics-row {
+    gap: 1rem;
+    padding-top: 1.25rem;
+  }
+
+  .ergonomics-copy__body {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .macro-placeholder {
+    min-height: 190px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
   .cmf-grid,
   .cmf-ratio-legend {
     grid-template-columns: 1fr;
   }
 
-  .workflow-visual-track {
-    gap: 1rem;
-    margin-block-end: 1.75rem;
-  }
-
-  .workflow-visual-placeholder {
-    flex: 0 0 min(260px, 78vw);
-  }
-
-  .workflow-timeline {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-    overflow-x: visible;
-    padding-block-end: 0.25rem;
-  }
-
-  .workflow-step {
-    min-width: 0;
-    padding-block-start: 1.1rem;
-  }
-
-  .workflow-note {
-    padding: 1.15rem 1.25rem;
-  }
-
-  .workflow-note__label {
-    font-size: 14px;
-  }
-
-  .ergonomics-list {
-    gap: 2.25rem;
-  }
-
-  .ergonomics-row {
-    gap: 1.25rem;
-    padding-top: 1.5rem;
-  }
-
-  .macro-placeholder {
-    min-height: 200px;
-  }
-
   .cmf-ratio-panel {
-    padding: 1.25rem;
-    gap: 1.35rem;
+    padding: 1.15rem;
+    gap: 1.2rem;
+    border-radius: 6px;
   }
 
   .cmf-ratio-legend {
-    gap: 1.25rem;
+    gap: 1.1rem;
+  }
+
+  .cmf-card {
+    border-radius: 6px;
+    overflow: hidden;
   }
 
   .cmf-card__body {
-    padding: 1.25rem;
+    padding: 1.1rem;
   }
 
   .cmf-card__row {
     grid-template-columns: 1fr;
-    gap: 0.3rem;
-    padding: 0.75rem 0;
+    gap: 0.25rem;
+    padding: 0.65rem 0;
   }
 
   .specs-ledger__row {
     grid-template-columns: 1fr;
-    gap: 0.35rem;
-    padding: 0.85rem 0;
+    gap: 0.25rem;
+    padding: 0.8rem 0;
   }
 
   .specs-split__media {
@@ -3297,7 +3582,12 @@ model-viewer.agrivision-model-viewer {
   }
 
   .gallery-grid {
-    gap: 1rem;
+    gap: 0.85rem;
+  }
+
+  .gallery-item__frame {
+    border-radius: 6px;
+    overflow: hidden;
   }
 
   .gallery-item--wide,
@@ -3316,11 +3606,79 @@ model-viewer.agrivision-model-viewer {
     min-height: 0;
   }
 
+  /* Hide single-line desktop footer and show balanced 2-column mobile footer */
   .site-footer {
-    margin-top: 3.5rem;
-    padding-top: 1.75rem;
+    display: none;
+  }
+
+  .agri-mobile-footer {
+    margin-top: 2.75rem;
+    padding-top: 2rem;
+    padding-bottom: max(2rem, env(safe-area-inset-bottom, 0px));
+    border-block-start: 1px solid #222222;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .agri-mobile-footer-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .agri-mobile-footer-label {
+    font-family: monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8f8f97;
+  }
+
+  .agri-mobile-footer-email {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #FF8533;
+    text-decoration: none;
+  }
+
+  .agri-mobile-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding-block-start: 0.85rem;
+    border-block-start: 1px solid #222222;
+  }
+
+  .agri-mobile-footer-col {
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
+  }
+
+  .agri-mobile-footer-sublabel {
+    font-family: monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7c7c85;
+    margin-block-end: 0.25rem;
+  }
+
+  .agri-mobile-footer-col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #d4d4da;
+    text-decoration: none;
+  }
+
+  .agri-mobile-footer-col a:active {
+    color: #ffffff;
   }
 }

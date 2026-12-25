@@ -1634,61 +1634,332 @@ body.projects-page {
     align-items: center;
 }
 
+.dn-mobile-only {
+    display: none;
+}
+
 @media (max-width: 767px) {
-    .dn-experience-showcase {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .dn-mobile-only {
+        display: block;
+    }
+
+    /* Natural mobile profile section reading order */
+    .dn-hero { order: 1; }
+    .about-mobile-nav { order: 2; }
+    .dn-section--about { order: 3; }
+    .dn-experience-showcase { order: 4; }
+    .dn-section--education { order: 5; }
+    .dn-arsenal-section { order: 6; }
+    .dn-section--languages { order: 7; }
+    .dn-section--skills { order: 8; }
+    .dn-mobile-footer { order: 9; }
+
+    /* Anchor offset so headings clear the sticky jump nav */
+    .dn-section--about,
+    .dn-experience-showcase,
+    .dn-section--education,
+    .dn-arsenal-section,
+    .dn-section--languages,
+    .dn-section--skills {
+        scroll-margin-top: 52px;
+    }
+
+    /* Compact, recognizable mobile profile hero */
+    .dn-hero {
         min-block-size: auto;
+        padding-inline: 1.25rem;
+        padding-block: 1.25rem 1.75rem;
+        gap: 1.25rem;
     }
 
-    .dn-exp-stage {
-        gap: 1.75rem;
+    .dn-hero-center {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding-block: 0;
+        gap: 0.5rem;
     }
 
-    .dn-exp-item {
-        min-block-size: 44px;
-        padding-block: 0.15rem;
+    .dn-hero-title {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto;
+        align-items: center;
+        justify-items: start;
+        gap: 0 1rem;
+        font-size: clamp(2rem, 8.8vw, 2.75rem);
+        line-height: 1.02;
+        letter-spacing: -0.04em;
+        text-align: start;
     }
 
-    .dn-exp-name {
-        font-size: clamp(1.85rem, 7.6vw, 2.5rem);
+    .dn-hero-portrait-wrap {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        inline-size: 76px;
+        block-size: 76px;
+        border-radius: 16px;
+        transform: none;
     }
 
-    .dn-exp-card {
-        padding: 1.1rem 1.15rem;
-        cursor: pointer;
+    .dn-hero-word {
+        grid-column: 2;
+        display: block;
     }
 
-    .dn-section {
-        padding-block: 3.25rem;
+    .dn-hero-role {
+        font-size: 0.875rem;
+        line-height: 1.4;
+        color: #a6a6ae;
+        margin: 0.35rem 0 0;
+    }
+
+    .dn-hero-bottom {
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    .dn-hero-bio.bio-lead {
+        font-size: 0.96rem;
+        font-weight: 400;
+        line-height: 1.55;
+        letter-spacing: -0.01em;
+        color: #d8d8de;
+        max-inline-size: 100%;
+    }
+
+    .dn-scroll-arrow {
+        display: none;
+    }
+
+    .dn-hero-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        inline-size: 100%;
+    }
+
+    .dn-mobile-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-block-size: 46px;
+        padding-inline: 1rem;
+        border-radius: 10px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+
+    .dn-mobile-btn--primary {
+        background-color: var(--accent-color);
+        color: #ffffff;
+        border: 1px solid var(--accent-color);
+    }
+
+    .dn-mobile-btn--primary:active {
+        background-color: #9b0b36;
+    }
+
+    .dn-mobile-btn--secondary {
+        background-color: transparent;
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .dn-mobile-btn--secondary:active {
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Sticky horizontal section jump nav (44px high = 5.2% of 844px viewport) */
+    .about-mobile-nav {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-inline: 1.25rem;
+        background-color: rgba(11, 11, 11, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-block: 1px solid #222222;
+    }
+
+    .about-mobile-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .about-mobile-nav-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 46px;
+        padding-inline: 0.7rem;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: #9a9aa2;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 160ms ease;
+    }
+
+    .about-mobile-nav-link.is-active {
+        color: #ffffff;
+    }
+
+    .about-mobile-nav-link.is-active::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0.7rem;
+        inset-block-end: 0;
+        block-size: 2px;
+        background-color: var(--accent-text);
+    }
+
+    /* Consistent mobile section spacing & headings */
+    .dn-section,
+    .dn-editorial-row {
+        padding-inline: 1.25rem;
+        padding-block: 2.25rem;
+        gap: 1.15rem;
+        border-block-end: 1px solid #1e1e22;
     }
 
     .dn-arsenal-section {
-        padding-block-start: 3.5rem;
+        padding-block-start: 2.25rem;
     }
 
-    .dn-split-display {
-        gap: 0.75rem;
-        margin-block-end: 2.25rem;
+    .dn-section-label {
+        font-size: 1.35rem;
+        letter-spacing: -0.025em;
     }
 
-    .dn-split-plus {
-        font-size: 2.25rem;
+    .dn-editorial-right {
+        gap: 1rem;
     }
 
-    .dn-split-words {
-        font-size: clamp(2.5rem, 11vw, 3.6rem);
+    .dn-editorial-copy {
+        font-size: 1.05rem;
+        font-weight: 500;
+        line-height: 1.48;
+        letter-spacing: -0.015em;
+        color: #f4f4f6;
     }
 
-    .dn-split-line--indent {
-        padding-inline-start: 1.5rem;
+    .dn-editorial-subcopy {
+        font-size: 0.9rem;
+        line-height: 1.55;
     }
 
-    /* Compact Mobile Table Rows for Software Arsenal */
-    .dn-table-row {
-        grid-template-columns: auto 1fr auto;
-        row-gap: 0.25rem;
-        column-gap: 0.75rem;
-        padding-block: 0.85rem;
+    .dn-editorial-links {
+        gap: 0.5rem 1.25rem;
+        margin-block-start: 0.25rem;
+    }
+
+    /* Clean single-column vertical experience timeline (no redundant selector list or dimmed cards) */
+    .dn-experience-showcase {
+        min-block-size: auto;
+        background-color: var(--bg-color);
+        border-block: none;
+        border-block-end: 1px solid #1e1e22;
+    }
+
+    .dn-experience-bg,
+    .dn-exp-topbar,
+    .dn-exp-list,
+    .dn-exp-footer {
+        display: none;
+    }
+
+    .dn-experience-inner {
+        padding-inline: 1.25rem;
+        padding-block: 2.25rem;
+        gap: 0.5rem;
+    }
+
+    .dn-exp-mobile-heading {
+        margin-block-end: 0.35rem;
+    }
+
+    .dn-exp-stage {
+        gap: 0;
+        margin-block: 0;
+    }
+
+    .dn-exp-details {
+        gap: 0;
+    }
+
+    .dn-exp-card,
+    .dn-exp-card.is-active {
+        opacity: 1;
+        padding: 1.1rem 0;
+        background: transparent;
+        border: none;
         border-block-end: 1px solid #222222;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        cursor: default;
+    }
+
+    .dn-exp-card:last-child {
+        border-block-end: none;
+        padding-block-end: 0.25rem;
+    }
+
+    .dn-exp-card-header {
+        gap: 0.25rem;
+        margin-block-end: 0.55rem;
+    }
+
+    .dn-exp-card-kicker {
+        font-size: 0.6875rem;
+        letter-spacing: 0.06em;
+    }
+
+    .dn-exp-card-title {
+        font-size: 1rem;
+        line-height: 1.35;
+    }
+
+    .timeline-bullets li {
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: #c2c2ca;
+    }
+
+    /* Clean Software heading & 2-line rows on mobile (no hyphenated split poster, no cramped index column) */
+    .dn-split-display {
+        display: none;
+    }
+
+    .dn-software-mobile-heading {
+        margin-block-end: 0.15rem;
+    }
+
+    .dn-table-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        row-gap: 0.3rem;
+        column-gap: 0.75rem;
+        padding-block: 0.9rem;
+        border-block-end: 1px solid #222222;
+    }
+
+    .dn-table-row:last-child {
+        border-block-end: none;
     }
 
     .dn-table-row .dn-cell {
@@ -1696,30 +1967,54 @@ body.projects-page {
         border-block-end: none;
     }
 
-    .dn-table-row .dn-cell--desc {
-        grid-column: 1 / -1;
-        font-size: 0.82rem;
-        color: #b2b2ba;
-        line-height: 1.48;
+    .dn-table-row .dn-cell--year {
+        display: none;
+    }
+
+    .dn-table-row .dn-cell--title {
+        grid-column: 1;
+        grid-row: 1;
+        justify-content: flex-start;
+        gap: 0.5rem;
+        font-size: 0.95rem;
     }
 
     .dn-table-row .dn-cell--tag {
-        grid-column: 3;
+        grid-column: 2;
         grid-row: 1;
         text-align: end;
-        font-size: 0.78rem;
+        font-size: 0.75rem;
+        color: #8f8f97;
+        align-self: center;
     }
 
-    /* Compact Mobile Rows for Education & Languages */
+    .dn-table-row .dn-cell--desc {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        font-size: 0.835rem;
+        color: #a8a8b2;
+        line-height: 1.48;
+    }
+
+    /* Clean Mobile Rows for Education & Languages */
     .dn-two-col-row {
-        gap: 0.25rem;
+        gap: 0.2rem;
         padding-block: 0.85rem;
         border-block-end: 1px solid #222222;
+    }
+
+    .dn-two-col-row:last-child {
+        border-block-end: none;
     }
 
     .dn-two-col-row .dn-cell {
         padding-block: 0;
         border-block-end: none;
+    }
+
+    .dn-two-col-row .dn-cell--date {
+        color: #8f8f97;
+        font-size: 0.75rem;
     }
 
     .dn-lang-row {
@@ -1728,6 +2023,10 @@ body.projects-page {
         column-gap: 1rem;
         padding-block: 0.85rem;
         border-block-end: 1px solid #222222;
+    }
+
+    .dn-lang-row:last-child {
+        border-block-end: none;
     }
 
     .dn-lang-row .dn-cell {
@@ -1748,13 +2047,80 @@ body.projects-page {
         align-self: center;
     }
 
-    .dn-editorial-copy {
-        font-size: clamp(1.25rem, 5.2vw, 1.65rem);
-        line-height: 1.36;
+    /* Skills tightening on mobile */
+    .dn-skills-split {
+        gap: 2rem;
     }
 
-    .dn-editorial-links {
-        gap: 1rem 1.5rem;
+    .dn-skill-list li {
+        grid-template-columns: 32px 1fr;
+        column-gap: 0.65rem;
+    }
+
+    .dn-skill-list li span {
+        padding-block: 0.6rem;
+    }
+
+    /* Clean Mobile Contact Footer */
+    .dn-mobile-footer {
+        padding-inline: 1.25rem;
+        padding-block: 2.25rem 3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .dn-mobile-footer-head {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .dn-mobile-footer-email {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 44px;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--accent-text);
+        text-decoration: none;
+    }
+
+    .dn-mobile-footer-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+        padding-block-start: 0.75rem;
+        border-block-start: 1px solid #222222;
+    }
+
+    .dn-mobile-footer-col {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dn-mobile-footer-sublabel {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.6875rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #7c7c85;
+        margin-block-end: 0.25rem;
+    }
+
+    .dn-mobile-footer-col a {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 44px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #d4d4da;
+        text-decoration: none;
+    }
+
+    .dn-mobile-footer-col a:active {
+        color: #ffffff;
     }
 }
 
