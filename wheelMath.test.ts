@@ -66,9 +66,9 @@ test("computeWheelTargetFromDelta advances past snap threshold on single wheel n
     assert.equal(Math.round(multiTarget), 3);
 });
 
-test("AWARDS_DATA contains all 5 awards with updated images and external competition links", async () => {
+test("AWARDS_DATA contains all 8 awards with updated images and external competition links", async () => {
     const { AWARDS_DATA } = await import("./script.js");
-    assert.equal(AWARDS_DATA.length, 5);
+    assert.equal(AWARDS_DATA.length, 8);
 
     const agri = AWARDS_DATA.find((a) => a.id === "ida-agrivision-v1");
     assert.equal(agri?.image, "/assets/aistudio/Untitled26_6fe4bbd9.webp");
@@ -89,6 +89,20 @@ test("AWARDS_DATA contains all 5 awards with updated images and external competi
     const axis = AWARDS_DATA.find((a) => a.id === "ida-axis");
     assert.equal(axis?.image, "/assets/aistudio/Untitled27.webp");
     assert.equal(axis?.externalUrl, "https://www.idesignawards.com/social/zoom.php?eid=9-65067-25");
+
+    const sarv = AWARDS_DATA.find((a) => a.id === "lit-sarv");
+    assert.equal(sarv?.image, "/assets/aistudio/47webp_2033afe0.webp");
+    assert.equal(sarv?.honor, "Honorable Mention");
+
+    const elephantIda = AWARDS_DATA.find((a) => a.id === "ida-elephant");
+    assert.equal(elephantIda?.image, "/assets/aistudio/Untitled34_bca2374d.webp");
+    assert.equal(elephantIda?.honor, "Gold");
+    assert.equal(elephantIda?.externalUrl, "https://www.idesignawards.com/social/zoom.php?eid=9-67917-26");
+
+    const agrivisionIda = AWARDS_DATA.find((a) => a.id === "ida-agrivision");
+    assert.equal(agrivisionIda?.image, "/assets/aistudio/Untitled1_da706d99.jpg");
+    assert.equal(agrivisionIda?.honor, "Bronze");
+    assert.equal(agrivisionIda?.externalUrl, "https://www.idesignawards.com/social/zoom.php?eid=9-70791-26");
 });
 
 test("PROJECT_DETAILS reflects updated project titles, categories, and links", async () => {

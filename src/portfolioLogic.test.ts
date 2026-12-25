@@ -29,8 +29,8 @@ test("StaggeredMenu configuration includes 5 numbered items and 3 social items",
   );
 });
 
-test("AWARDS_DATA contains the exact 5 requested awards", () => {
-  assert.equal(AWARDS_DATA.length, 5);
+test("AWARDS_DATA contains the exact 8 requested awards", () => {
+  assert.equal(AWARDS_DATA.length, 8);
   assert.deepEqual(
     AWARDS_DATA.map((a) => ({
       title: a.title,
@@ -71,11 +71,40 @@ test("AWARDS_DATA contains the exact 5 requested awards", () => {
       {
         title: "Axis",
         organization: "IDA Competition",
-        category: "Agricultural Tools",
+        category: "Product Design",
         year: "2025",
         honor: "Bronze",
       },
+      {
+        title: "Sarv",
+        organization: "LIT Design Awards",
+        category: "Lighting Design",
+        year: "2025",
+        honor: "Honorable Mention",
+      },
+      {
+        title: "Elephant",
+        organization: "IDA International Design Awards",
+        category: "Product Design",
+        year: "2026",
+        honor: "Gold",
+      },
+      {
+        title: "AGRIVISION",
+        organization: "IDA International Design Awards",
+        category: "Agricultural Tools",
+        year: "2026",
+        honor: "Bronze",
+      },
     ]
+  );
+  assert.equal(
+    AWARDS_DATA.find((a) => a.id === "ida-elephant")?.externalUrl,
+    "https://www.idesignawards.com/social/zoom.php?eid=9-67917-26"
+  );
+  assert.equal(
+    AWARDS_DATA.find((a) => a.id === "ida-agrivision")?.externalUrl,
+    "https://www.idesignawards.com/social/zoom.php?eid=9-70791-26"
   );
 });
 
@@ -99,7 +128,7 @@ test("project registry maps all portfolio projects to English titles and render 
   assert.equal(getProjectById("agri").title, "AGRIVISION");
   assert.equal(getProjectById("agri").link, "./agrivision.html");
 
-  const expectedIds = ["agri", "wheelchair", "rfid", "survival"];
+  const expectedIds = ["agri", "wheelchair", "rfid", "survival"] as const;
   for (const id of expectedIds) {
     const project = getProjectById(id);
     assert.equal(project.id, id);

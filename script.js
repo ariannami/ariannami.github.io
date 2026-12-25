@@ -130,6 +130,54 @@ export const AWARDS_DATA = [
         description:
             "IDA Competition 2025 Bronze winner inspired by the counterclockwise orbital motion of Earth and Mars around the Sun, featuring two motorized concentric rings and automatic Bluetooth GMT synchronization.",
     },
+    {
+        id: "lit-sarv",
+        title: "Sarv",
+        organization: "LIT Design Awards",
+        year: "2025",
+        honor: "Honorable Mention",
+        category: "Lighting Design",
+        image: "/assets/aistudio/47webp_2033afe0.webp",
+        externalUrl: "",
+        externalLabel: "",
+        dialogExternalLabel: "",
+        lightBg: false,
+        caseStudyUrl: "./sarv.html",
+        description:
+            "LIT Design Awards Honorable Mention in Lighting Design for Sarv, an architectural luminaire inspired by the Persian cypress featuring 18 radial burl-wood and brushed-aluminum louver fins around a warm diffused LED core.",
+    },
+    {
+        id: "ida-elephant",
+        title: "Elephant",
+        organization: "IDA International Design Awards",
+        year: "2026",
+        honor: "Gold",
+        category: "Product Design",
+        image: "/assets/aistudio/Untitled34_bca2374d.webp",
+        externalUrl: "https://www.idesignawards.com/social/zoom.php?eid=9-67917-26",
+        externalLabel: "IDA Award Page",
+        dialogExternalLabel: "View Official IDA Award Page",
+        lightBg: false,
+        caseStudyUrl: "./elephant.html",
+        description:
+            "IDA International Design Awards Gold winner in Product Design for Elephant, a modular solar-canopy EV charging station with sculptural architectural columns, dual high-output charging bays, and integrated kiosk terminals.",
+    },
+    {
+        id: "ida-agrivision",
+        title: "AGRIVISION",
+        organization: "IDA International Design Awards",
+        year: "2026",
+        honor: "Bronze",
+        category: "Agricultural Tools",
+        image: "/assets/aistudio/Untitled1_da706d99.jpg",
+        externalUrl: "https://www.idesignawards.com/social/zoom.php?eid=9-70791-26",
+        externalLabel: "IDA Award Page",
+        dialogExternalLabel: "View Official IDA Award Page",
+        lightBg: false,
+        caseStudyUrl: "./agrivision.html",
+        description:
+            "IDA International Design Awards Bronze winner in Agricultural Tools for AGRIVISION, a professional agricultural drone ecosystem featuring an autonomous quadrotor and ruggedized 500W solar-assisted mobile docking station.",
+    },
 ];
 
 export const PROJECT_DETAILS = {
